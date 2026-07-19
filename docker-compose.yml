@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  # Base de Datos MySQL
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: cafeteria_bd
+      MYSQL_USER: cliente
+      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: mysql
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # Backend (Spring Boot)
+  backend:
+    build: ./Bruma
+    container_name: backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql_db:3306/cafeteria_bd?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: cliente
+      SPRING_DATASOURCE_PASSWORD: password
+    depends_on:
+      - db
+
+  # Frontend (Angular)
+  frontend:
+    build: ./cafeteria-frontend
+    container_name: frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:

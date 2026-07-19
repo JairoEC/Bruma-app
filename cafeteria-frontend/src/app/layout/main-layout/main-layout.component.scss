@@ -1,0 +1,132 @@
+$primary-orange: #ff6d00;
+
+.navbar-bruma {
+  background: $primary-orange;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+// Botón hamburguesa
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+// Estilos para nav-link (aplica en escritorio y móvil)
+.nav-link {
+  color: white;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #b71c1c; // Rojo en hover
+  }
+
+  &.active {
+    background-color: #e65100;
+  }
+}
+
+// Botón de logout para ESCRITORIO
+.btn-logout-desktop {
+  background-color: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #e65100;
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+// MOBILE
+@media (max-width: 992px) {
+  .hamburger {
+    display: block;
+  }
+
+  .btn-logout-desktop {
+    display: none;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: #e65100;
+    padding: 20px;
+    box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+    z-index: 999;
+
+    &.show {
+      display: flex;
+    }
+
+    .nav-link {
+      width: 100%;
+      padding: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .divider {
+      display: none;
+    }
+  }
+
+  .btn-logout-mobile {
+    margin-top: 15px;
+    background: #c62828;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+    cursor: pointer;
+
+    &:hover {
+      background: #b71c1c;
+    }
+  }
+}
+
+// ESCRITORIO
+@media (min-width: 993px) {
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-logout-mobile {
+    display: none;
+  }
+}
